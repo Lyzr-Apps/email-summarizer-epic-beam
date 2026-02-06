@@ -1,0 +1,32 @@
+{
+  "workflow_name": "Email Summary to Slack",
+  "architecture": "Single Agent",
+  "agents": [
+    {
+      "agent_id": "6985e0b53129182f6dfb4ab2",
+      "agent_name": "Email Summary Agent",
+      "agent_type": "Single",
+      "node_id": "email_summary_agent",
+      "description": "Fetches the latest 2 emails from Gmail, generates a concise summary highlighting key points, sender, subject, and action items, then posts the summary to the slack-test Slack channel",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "integrations": [
+        {
+          "name": "gmail",
+          "source": "composio",
+          "actions": ["GMAIL_FETCH_EMAILS"]
+        },
+        {
+          "name": "slack",
+          "source": "composio",
+          "actions": ["SLACK_SENDS_A_MESSAGE_TO_A_SLACK_CHANNEL"]
+        }
+      ],
+      "response_schema": "response_schemas/email_summary_agent_response.json"
+    }
+  ],
+  "created_at": "2026-02-06T00:00:00.000Z",
+  "status": "completed"
+}

@@ -1,0 +1,49 @@
+{
+  "agent_name": "Email Summary Agent",
+  "agent_id": "6985e0b53129182f6dfb4ab2",
+  "agent_purpose": "email_summary",
+  "description": "Schema for Email Summary Agent - fetches latest 2 emails from Gmail, creates summary, and posts to Slack",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "emails_fetched": "number",
+      "summary_text": "string",
+      "slack_channel": "string",
+      "posted_successfully": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "emails_fetched": 0,
+      "summary_text": "Unable to fetch emails: No connected Gmail account found. Please connect your Gmail account to enable email fetching and summarization.",
+      "slack_channel": "slack-test",
+      "posted_successfully": false
+    },
+    "metadata": {
+      "agent_name": "Email Summary Agent",
+      "timestamp": "2024-06-10T17:31:44Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T12:39:20.902731",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "emails_fetched": 0,
+      "summary_text": "Unable to fetch emails: No connected Gmail account found. Please connect your Gmail account to enable email fetching and summarization.",
+      "slack_channel": "slack-test",
+      "posted_successfully": false
+    },
+    "metadata": {
+      "agent_name": "Email Summary Agent",
+      "timestamp": "2024-06-10T17:31:44Z"
+    }
+  },
+  "test_passed": true
+}

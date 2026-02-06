@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Request",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "email_summary_agent",
+      "type": "Agent",
+      "label": "Email Summary Agent",
+      "nodeCategory": "agent",
+      "agentId": "6985e0b53129182f6dfb4ab2"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Slack Summary Posted",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "email_summary_agent"
+    },
+    {
+      "source": "email_summary_agent",
+      "target": "output_node"
+    }
+  ]
+}
